@@ -1,20 +1,12 @@
-const CACHE_NAME = 'netcraft-cn-v2';
+const CACHE_NAME = 'netcraft-cn-flat-v1';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/styles.css',
-  './js/diagrams.js',
-  './js/subnet-tool.js',
-  './js/data-vol1.js',
-  './js/data-vol2.js',
-  './js/data-vol3.js',
-  './js/data-vol4.js',
-  './js/app.js',
-  './icons/icon.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable.png'
+  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -35,30 +27,24 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) {
-        // Refresh cache in background for updates
-        fetch(event.request)
-          .then((res) => {
-            if (res && res.status === 200) {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-            }
-          })
-          .catch(() => {});
-        return cached;
-      }
-      return fetch(event.request)
-        .then((res) => {
+        fetch(event.request).then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
           }
-          return res;
-        })
-        .catch(() => caches.match('./index.html'));
+        }).catch(() => {});
+        return cached;
+      }
+      return fetch(event.request).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+        }
+        return res;
+      }).catch(() => caches.match('./index.html'));
     })
   );
 });
