@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NetCraft — Computer Networks Guide</title>
+  <meta name="description" content="Learn Computer Networks in simple, easy-to-understand English. Dark-mode mobile-first PWA that works offline and resumes right where you stopped.">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NetCraft CN">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop / Drawer Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Course navigation">
+      <div class="sidebar-header">
+        <button class="brand-btn" id="brandHomeBtn" aria-label="Go to Home">
+          <img src="./icons/icon.svg" alt="" class="brand-icon" width="32" height="32">
+          <div class="brand-text">
+            <span class="brand-name">NetCraft</span>
+            <span class="brand-sub">CN Mastery Guide</span>
+          </div>
+        </button>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="progress-row">
+          <span class="progress-label">Overall Progress</span>
+          <span class="progress-pct" id="sidebarProgressPct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebarProgressFill"></div>
+        </div>
+        <div class="progress-meta" id="sidebarProgressMeta">0 of 0 topics done</div>
+      </div>
+
+      <div class="sidebar-scroll" id="sidebarNav"></div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <!-- Sticky Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn" id="menuBtn" aria-label="Open chapters menu">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          </button>
+          <div class="topbar-title-wrap">
+            <span class="topbar-eyebrow" id="topbarEyebrow">Computer Networks</span>
+            <span class="topbar-title" id="topbarTitle">NetCraft</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="searchToggleBtn" aria-label="Search topics" title="Search">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button class="icon-btn" id="bookmarkPageBtn" aria-label="Bookmark this topic" title="Bookmark" hidden>
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          </button>
+          <button class="icon-btn" id="readerPrefsBtn" aria-label="Reading settings" title="Reading settings">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg>
+          </button>
+        </div>
+
+        <!-- Subtle scroll progress hairline -->
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+      </header>
+
+      <!-- Reading Settings Popover -->
+      <div class="prefs-popover" id="prefsPopover" hidden role="dialog" aria-label="Reading settings">
+        <div class="prefs-row">
+          <span>Text Size</span>
+          <div class="font-controls">
+            <button class="chip-btn" id="fontDecBtn" aria-label="Decrease font size">A−</button>
+            <span class="font-size-val" id="fontSizeVal">16px</span>
+            <button class="chip-btn" id="fontIncBtn" aria-label="Increase font size">A+</button>
+          </div>
+        </div>
+        <div class="prefs-row">
+          <span>Dark Shade</span>
+          <div class="theme-pills">
+            <button class="chip-btn" data-shade="slate">Slate</button>
+            <button class="chip-btn" data-shade="midnight">Midnight</button>
+            <button class="chip-btn" data-shade="warm">Warm</button>
+          </div>
+        </div>
+        <div class="prefs-row">
+          <span>Auto-resume</span>
+          <button class="chip-btn active" id="autoResumeToggle">ON</button>
+        </div>
+        <div class="prefs-footer">
+          <button class="text-danger-btn" id="resetProgressBtn">Reset reading progress</button>
+        </div>
+      </div>
+
+      <!-- Global Search Modal -->
+      <div class="search-overlay" id="searchOverlay" hidden>
+        <div class="search-panel">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="searchInput" placeholder="Search TCP, subnetting, DNS, VPC, firewall…" autocomplete="off">
+            <button class="icon-btn" id="searchCloseBtn" aria-label="Close search">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+      </div>
+
+      <!-- Install App Banner (shown when installable) -->
+      <div class="install-banner" id="installBanner" hidden>
+        <div class="install-banner-left">
+          <img src="./icons/icon.svg" alt="" width="34" height="34">
+          <div>
+            <strong>Install NetCraft on your phone</strong>
+            <span>Read offline anytime — opens straight to your page</span>
+          </div>
+        </div>
+        <div class="install-banner-actions">
+          <button class="btn btn-sm btn-primary" id="installAppBtn">Install</button>
+          <button class="icon-btn" id="dismissInstallBtn" aria-label="Dismiss install banner">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Content Container -->
+      <main class="content-area" id="mainContent" tabindex="-1"></main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Quick navigation">
+      <button class="nav-tab" data-view="home">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-tab" data-view="chapters">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Learn</span>
+      </button>
+      <button class="nav-tab" data-view="quiz">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.7 2.2c-.9.5-1.2 1-1.2 1.8"/><path d="M12 17h.01"/></svg>
+        <span>Quiz</span>
+      </button>
+      <button class="nav-tab" data-view="tools">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h4M7 16h4M15 12h2M15 16h2"/></svg>
+        <span>Tools</span>
+      </button>
+      <button class="nav-tab" data-view="saved">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span>Saved</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Data & App Scripts (classic scripts so it works offline & zero-build on GitHub Pages) -->
+  <script src="./js/diagrams.js"></script>
+  <script src="./js/subnet-tool.js"></script>
+  <script src="./js/data-vol1.js"></script>
+  <script src="./js/data-vol2.js"></script>
+  <script src="./js/data-vol3.js"></script>
+  <script src="./js/data-vol4.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
