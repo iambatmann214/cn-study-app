@@ -2700,7 +2700,16 @@ window.CN_VOLUMES.push({
       quiz: [
         { q: 'Which network type connects your Bluetooth earbuds to your phone?', options: ['LAN', 'PAN', 'MAN', 'WAN'], answer: 1, explain: 'PAN (Personal Area Network) covers a tiny area around you (~10 meters), like Bluetooth.' },
         { q: 'Why do most websites and cloud APIs use the Client–Server model?', options: ['It needs no cables', 'It is easier to secure, update, and keep data consistent', 'It works without IP addresses', 'Every user acts as a database'], answer: 1, explain: 'Keeping logic and data on central servers makes security patches, backups, and consistency much easier.' },
-        { q: 'A private company HR website that only employees can open is an example of:', options: ['Internet', 'Extranet', 'Intranet', 'PAN'], answer: 2, explain: 'An intranet is an internal private network restricted to people inside one organization.' }
+        { q: 'A private company HR website that only employees can open is an example of:', options: ['Internet', 'Extranet', 'Intranet', 'PAN'], answer: 2, explain: 'An intranet is an internal private network restricted to people inside one organization.' },
+        { q: 'What was "sneakernet" before computer networks existed?', options: ['A fast fiber network', 'Physically carrying disks between computers on foot', 'A wireless Bluetooth standard', 'An early firewall'], answer: 1, explain: 'Before networks, people literally walked files over on disks from one computer to another.' },
+        { q: 'Which component converts computer data into electrical, light, or radio signals (and back)?', options: ['NIC (Network Interface Card)', 'Database', 'Monitor', 'Power supply'], answer: 0, explain: 'Your NIC (Ethernet port or Wi-Fi chip) translates packets into physical signals and converts incoming signals back.' },
+        { q: 'In the city-road analogy of a network, what do "traffic rules" represent?', options: ['Cables', 'Protocols', 'Nodes', 'Hard drives'], answer: 1, explain: 'Protocols (like TCP/IP, HTTP, DNS) are the shared rules both devices follow to talk clearly.' },
+        { q: 'Which communication model has NO central boss, where every device acts as both client and server?', options: ['Client–Server', 'Mainframe', 'Peer-to-Peer (P2P)', 'Single-node'], answer: 2, explain: 'In P2P networks like BitTorrent or direct WebRTC calls, every peer shares and requests directly.' },
+        { q: 'If you have a restaurant analogy for Client–Server, who is the "server"?', options: ['The customer', 'The kitchen preparing and sending orders', 'The street outside', 'The paper menu'], answer: 1, explain: 'The kitchen (server) handles requests and sends food back to customers (clients).' },
+        { q: 'Which network size order is correct from SMALLEST to LARGEST?', options: ['LAN < PAN < MAN < WAN', 'PAN < MAN < LAN < WAN', 'PAN < LAN < MAN < WAN', 'WAN < MAN < LAN < PAN'], answer: 2, explain: 'PAN (room/body) → LAN (building/campus) → MAN (city) → WAN (country/world).' },
+        { q: 'A supplier portal shared privately between your company and a trusted partner over VPN is an:', options: ['Extranet', 'Internet', 'PAN', 'Air-gapped PC'], answer: 0, explain: 'An extranet opens part of a private intranet carefully to trusted outside partners.' },
+        { q: 'When a website scales to 10 load-balanced servers behind one address, is it still Client–Server?', options: ['No, it becomes P2P', 'Yes — clients still never talk directly to each other', 'No, it becomes a PAN', 'Only on weekends'], answer: 1, explain: 'Adding more backend servers scales the server side horizontally, but the pattern is still Client–Server.' },
+        { q: 'In distributed AI training, GPUs sharing math directly with each other (all-reduce) behave most like:', options: ['Sneakernet', 'Peer-to-Peer (P2P)', 'An Intranet printer', 'A single client'], answer: 1, explain: 'All-reduce lets GPUs exchange updates directly with neighbors instead of routing through one central bottleneck.' }
       ]
     },
     {
@@ -2769,7 +2778,16 @@ window.CN_VOLUMES.push({
       quiz: [
         { q: 'How many links are needed for a full mesh of 5 computers?', options: ['5', '10', '15', '25'], answer: 1, explain: 'Formula: n(n−1)/2 = 5 × 4 ÷ 2 = 10 links.' },
         { q: 'Which topology is the standard in modern offices, homes, and server racks?', options: ['Bus', 'Ring', 'Star', 'Full Mesh'], answer: 2, explain: 'Star topology with a central switch is the standard because one broken cable only affects one device.' },
-        { q: 'What is the difference between physical and logical topology?', options: ['One is wireless, one is wired', 'Physical is how cables look; logical is how data actually flows', 'Physical is faster', 'They are always identical'], answer: 1, explain: 'An old hub wired like a star still acted logically like a shared bus.' }
+        { q: 'What is the difference between physical and logical topology?', options: ['One is wireless, one is wired', 'Physical is how cables look; logical is how data actually flows', 'Physical is faster', 'They are always identical'], answer: 1, explain: 'An old hub wired like a star still acted logically like a shared bus.' },
+        { q: 'How many direct links are needed for a full mesh of 6 nodes?', options: ['12', '15', '18', '30'], answer: 1, explain: 'Using n(n−1)/2 = 6 × 5 ÷ 2 = 15 direct links!' },
+        { q: 'What is the biggest weakness of Bus topology?', options: ['Too expensive for 3 PCs', 'If the single main cable breaks, the entire network goes down', 'Needs too many switches', 'Cannot send data'], answer: 1, explain: 'Every device shares one backbone wire, so a single break takes everyone offline.' },
+        { q: 'In Star topology, what happens if ONE computer’s cable snaps?', options: ['The whole office loses internet', 'Only that one computer goes offline', 'Every switch resets', 'All cables reverse'], answer: 1, explain: 'Each device has its own dedicated cable to the switch, so one bad cable only affects that node.' },
+        { q: 'In Star topology, what is the single point of failure?', options: ['One laptop', 'The central switch', 'The mouse', 'The DNS name'], answer: 1, explain: 'If the central switch dies (with no backup), none of the connected devices can communicate through it.' },
+        { q: 'Which topology connects every device to exactly two neighbors in a closed circle?', options: ['Ring', 'Star', 'Tree', 'Bus'], answer: 0, explain: 'Ring forms a loop where data moves around node-by-node in one direction (or two in dual-ring).' },
+        { q: 'Which topology is best described as a "star of stars" (core → aggregation → access)?', options: ['Bus', 'Ring', 'Tree', 'Point-to-point'], answer: 2, explain: 'Tree topology links multiple star groups under a central core switch — common in big campuses and data centers.' },
+        { q: 'Which topology gives the HIGHEST fault tolerance (zero single weak spot) at the highest cost?', options: ['Full Mesh', 'Bus', 'Ring', 'Single Star'], answer: 0, explain: 'Full mesh connects every node to every other node, so multiple cables can fail and traffic still flows.' },
+        { q: 'Why do cloud engineers switch from full-mesh VPC peering to a Transit Gateway past ~10 VPCs?', options: ['Mesh links grow quadratically and get messy to manage', 'VPC peering is illegal', 'Transit Gateway uses Bluetooth', 'Full mesh has zero backup'], answer: 0, explain: 'For 20 VPCs, full mesh needs 190 connections! A hub-and-spoke Transit Gateway only needs 20.' },
+        { q: 'Why do AI training servers use mesh-like NVLink directly between GPUs?', options: ['To save electricity only', 'To cut latency by avoiding extra switch hops during fast training', 'Because switches don’t support lights', 'To block Wi-Fi'], answer: 1, explain: 'Direct GPU-to-GPU links maximize speed and minimize delay during synchronous gradient sharing.' }
       ]
     },
     {
@@ -2873,7 +2891,17 @@ window.CN_VOLUMES.push({
         { q: 'Which OSI layer handles IP addresses and routing between networks?', options: ['Layer 2 — Data Link', 'Layer 3 — Network', 'Layer 4 — Transport', 'Layer 6 — Presentation'], answer: 1, explain: 'Layer 3 (Network) uses logical IP addresses and routers to forward packets across networks.' },
         { q: 'What is the data unit (PDU) at Layer 2 (Data Link)?', options: ['Bit', 'Packet', 'Frame', 'Segment'], answer: 2, explain: 'Layer 2 packages bits into Frames, which include MAC addresses.' },
         { q: 'As a packet travels across routers on the Internet, which address gets rewritten at every hop?', options: ['Port number', 'Destination IP address', 'MAC address (Layer 2)', 'Application URL'], answer: 2, explain: 'MAC addresses only work on one local hop, so every router swaps the L2 frame header for the next hop.' },
-        { q: 'Which model does the real-world Internet actually run on?', options: ['4-layer TCP/IP model', '7-layer OSI model', '3-layer DNS model', '2-layer Ethernet model'], answer: 0, explain: 'TCP/IP (4 layers) powers the real internet; OSI (7 layers) is mainly a teaching and troubleshooting framework.' }
+        { q: 'Which model does the real-world Internet actually run on?', options: ['4-layer TCP/IP model', '7-layer OSI model', '3-layer DNS model', '2-layer Ethernet model'], answer: 0, explain: 'TCP/IP (4 layers) powers the real internet; OSI (7 layers) is mainly a teaching and troubleshooting framework.' },
+        { q: 'Which memory phrase matches OSI Layers 7 down to 1?', options: ['All People Seem To Need Data Processing', 'Please Stop Sending Tall New Packets', 'Data Needs Ports And Strong Signals', 'Every Router Likes Fast Clean Wires'], answer: 0, explain: 'Application, Presentation, Session, Transport, Network, Data Link, Physical.' },
+        { q: 'What is the data unit (PDU) at Layer 3 (Network)?', options: ['Bit', 'Frame', 'Packet', 'Socket'], answer: 2, explain: 'Layer 3 wraps segments into Packets with source and destination IP addresses.' },
+        { q: 'Which OSI layer is responsible for formatting, compression, and encryption (like TLS/JPEG/JSON)?', options: ['Layer 3 — Network', 'Layer 4 — Transport', 'Layer 6 — Presentation', 'Layer 2 — Data Link'], answer: 2, explain: 'Layer 6 (Presentation) translates, compresses, and encrypts data before sending.' },
+        { q: 'What is "encapsulation" in networking?', options: ['Deleting old log files', 'Each layer adding its own header as data moves DOWN the stack', 'Turning off encryption', 'Restarting a router'], answer: 1, explain: 'Going down on the sender side, every layer wraps the data like placing a letter inside bigger envelopes.' },
+        { q: 'In the TCP/IP 4-layer model, which three OSI layers are merged into "Application"?', options: ['Physical, Data Link, Network', 'Application, Presentation, Session', 'Session, Transport, Network', 'Transport, Network, Data Link'], answer: 1, explain: 'TCP/IP combines OSI L7, L6, and L5 into one Application layer.' },
+        { q: 'In the apartment analogy, what does a Port number (Layer 4) represent?', options: ['The city', 'The road', 'The exact flat/apartment number inside the building', 'The courier truck'], answer: 2, explain: 'IP reaches the building (device), and the Port reaches the exact flat (running app).' },
+        { q: 'Which OSI layer creates, manages, and ends ongoing conversations (sessions) between apps?', options: ['Layer 1 — Physical', 'Layer 5 — Session', 'Layer 3 — Network', 'Layer 2 — Data Link'], answer: 1, explain: 'Layer 5 manages session continuity; today cookies, JWTs, and WebSockets cover similar roles.' },
+        { q: 'Why can’t a pure Layer 2 switch route traffic between two different subnets?', options: ['It has no power cord', 'It only understands MAC headers and ignores IP headers', 'It only supports Wi-Fi', 'It deletes Layer 7 data'], answer: 1, explain: 'Each device only reads its own layer’s header — routers read L3 IP headers, switches only read L2 MAC.' },
+        { q: 'On the receiver’s side, stripping headers off as data moves UP the stack is called:', options: ['Decapsulation', 'Fragmentation', 'Broadcast', 'Routing'], answer: 0, explain: 'Decapsulation unwraps each layer’s header going up until the clean message reaches the app.' },
+        { q: 'Which two sub-layers make up Layer 2 (Data Link)?', options: ['TCP and UDP', 'LLC and MAC', 'HTTP and TLS', 'IP and ICMP'], answer: 1, explain: 'LLC checks upper-layer protocols and flow; MAC handles local physical addressing and medium access.' }
       ]
     }
   ]
@@ -2964,7 +2992,16 @@ window.CN_VOLUMES.push({
       quiz: [
         { q: 'Which cable is completely immune to electromagnetic interference (EMI)?', options: ['Cat5e UTP', 'Cat6 STP', 'Coaxial cable', 'Fiber optic cable'], answer: 3, explain: 'Fiber sends pulses of light, not electricity, so electromagnetic noise cannot affect it.' },
         { q: 'Why does GEO satellite internet have ~500–600 ms delay?', options: ['Slow routers', 'Huge ~36,000 km distance limited by the speed of light', 'It uses infrared', 'It uses Cat5e cables'], answer: 1, explain: 'Physics sets the floor: light takes roughly half a second for the round trip to a geostationary orbit and back.' },
-        { q: 'Which fiber type is used for long-haul backbones between cloud regions?', options: ['Single-mode (SMF)', 'Multi-mode (MMF)', 'Coaxial', 'UTP Cat6'], answer: 0, explain: 'Single-mode fiber uses a thin core and laser light to carry signals tens of kilometers cleanly.' }
+        { q: 'Which fiber type is used for long-haul backbones between cloud regions?', options: ['Single-mode (SMF)', 'Multi-mode (MMF)', 'Coaxial', 'UTP Cat6'], answer: 0, explain: 'Single-mode fiber uses a thin core and laser light to carry signals tens of kilometers cleanly.' },
+        { q: 'Why are the two copper wires in Twisted Pair cable twisted around each other?', options: ['To look neat', 'To cancel out electromagnetic interference (EMI)', 'To carry light instead of electricity', 'To fit in smaller plugs'], answer: 1, explain: 'Both wires pick up nearly the same noise, which cancels out when the receiver compares them.' },
+        { q: 'What is the main difference between UTP and STP cables?', options: ['UTP is fiber, STP is wireless', 'STP adds extra foil/braid shielding against noise', 'UTP is only for satellites', 'STP cannot carry Ethernet'], answer: 1, explain: 'Shielded Twisted Pair (STP) includes extra shielding for noisy industrial environments.' },
+        { q: 'Which twisted-pair category supports 10 Gbps up to a full 100 meters?', options: ['Cat5e', 'Cat6a', 'Coaxial', 'Infrared'], answer: 1, explain: 'Cat6 handles 10G up to ~55m; Cat6a extends 10 Gbps to the full 100m.' },
+        { q: 'Where is Coaxial cable mostly used today?', options: ['Between GPU chips', 'Undersea ocean backbones', 'Home cable TV / DOCSIS internet last-mile', 'Wi-Fi 6E routers'], answer: 2, explain: 'Modern data centers use copper twisted pair and fiber, leaving coax mainly for cable internet to homes.' },
+        { q: 'Which wireless medium travels in all directions and easily passes through walls (used by Wi-Fi)?', options: ['Infrared', 'Microwaves', 'Radio waves', 'Single-mode fiber'], answer: 2, explain: 'Radio waves are omnidirectional and penetrate walls, making them ideal for Wi-Fi, Bluetooth, and IoT.' },
+        { q: 'Which wireless type requires line-of-sight and is used for tower-to-tower backhaul links?', options: ['Radio waves', 'Microwaves', 'Infrared', 'Cat8'], answer: 1, explain: 'Microwaves are directional and do not bend around obstacles well, so towers must see each other.' },
+        { q: 'Why is it actually a GOOD feature that Infrared cannot pass through walls?', options: ['It prevents your TV remote from messing with another room', 'It makes Wi-Fi faster', 'It increases cable length', 'It fixes TCP timeouts'], answer: 0, explain: 'Wall-blocking prevents room-to-room interference between short-range IR devices.' },
+        { q: 'About what round-trip latency does modern LEO satellite internet (like Starlink) achieve?', options: ['1 ms', '30–50 ms', '500–600 ms', '5000 ms'], answer: 1, explain: 'LEO satellites orbit much lower (~500–2000 km) than GEO (~36,000 km), cutting delay dramatically.' },
+        { q: 'Why do data centers still use Cat6a copper for short rack links instead of fiber everywhere?', options: ['Fiber is slower', 'Cost — copper is cheaper and plenty fast for short runs', 'Fiber breaks in cool air', 'Copper ignores all EMI'], answer: 1, explain: 'Short server-to-switch runs work great on affordable copper; fiber is saved for longer/higher-speed links.' }
       ]
     },
     {
@@ -3050,7 +3087,17 @@ window.CN_VOLUMES.push({
       quiz: [
         { q: 'Which error-control method can actually FIX a single-bit error without resending?', options: ['Parity Check', 'Checksum', 'CRC', 'Hamming Code'], answer: 3, explain: 'Hamming Code uses positioned parity bits to locate AND flip back a bad single bit (used in ECC RAM).' },
         { q: 'Which multiple-access rule does Wi-Fi use?', options: ['Pure ALOHA', 'CSMA/CD (Detection)', 'CSMA/CA (Avoidance)', 'Byte Stuffing'], answer: 2, explain: 'Wi-Fi radios cannot easily listen while transmitting, so they proactively avoid collisions with CSMA/CA.' },
-        { q: 'What does a switch do if it does not yet know which port holds the destination MAC?', options: ['Drops the frame', 'Floods it out all ports except the incoming one', 'Asks Google DNS', 'Converts it to IP'], answer: 1, explain: 'Unknown destinations are flooded so the right device replies and the switch learns its port.' }
+        { q: 'What does a switch do if it does not yet know which port holds the destination MAC?', options: ['Drops the frame', 'Floods it out all ports except the incoming one', 'Asks Google DNS', 'Converts it to IP'], answer: 1, explain: 'Unknown destinations are flooded so the right device replies and the switch learns its port.' },
+        { q: 'What is the main job of "Framing" in the Data Link Layer?', options: ['Encrypting passwords', 'Marking where each message starts and ends in a stream of bits', 'Picking the best IP route', 'Assigning port numbers'], answer: 1, explain: 'Framing adds punctuation to raw 0s and 1s so the receiver can split messages cleanly.' },
+        { q: 'In Bit Stuffing with flag 01111110, what gets inserted after five consecutive 1-bits in data?', options: ['A 1-bit', 'A 0-bit', 'An IP header', 'A port number'], answer: 1, explain: 'Stuffing a 0 ensures real data never accidentally looks like the end-of-frame flag.' },
+        { q: 'Why is Stop-and-Wait flow control very slow on high-latency links?', options: ['It encrypts too much', 'The sender sits idle waiting for an ACK after every single frame', 'It drops all packets', 'It uses wireless only'], answer: 1, explain: 'Sliding Window fixes this by letting the sender send multiple frames before waiting for an ACK.' },
+        { q: 'Which flow control method directly inspired TCP’s speed control at Layer 4?', options: ['Pure ALOHA', 'Sliding Window', 'Character Count', 'Parity Check'], answer: 1, explain: 'TCP uses a sliding window so multiple bytes stay in flight at once for high throughput.' },
+        { q: 'Why can a single Parity bit fail silently?', options: ['If 2 bits flip at once, the even/odd count still looks right', 'It only works on fiber', 'It is too slow for CPUs', 'It deletes the MAC header'], answer: 0, explain: 'Parity only reliably detects an ODD number of flipped bits (1, 3, 5...).' },
+        { q: 'Which error detection method treats data as a huge binary number and sends the division remainder?', options: ['Parity', 'CRC (Cyclic Redundancy Check)', 'Checksum', 'ARP'], answer: 1, explain: 'CRC catches almost all errors, including burst errors, and is used in Ethernet frames.' },
+        { q: 'Roughly what is the maximum channel efficiency of Slotted ALOHA compared to Pure ALOHA?', options: ['~37% vs ~18%', '~99% vs ~90%', '~10% vs ~50%', 'Both are 100%'], answer: 0, explain: 'Restricting transmissions to fixed time slots roughly doubles ALOHA’s efficiency from ~18% to ~37%.' },
+        { q: 'Why is CSMA/CD mostly obsolete on modern wired office LANs?', options: ['Modern full-duplex switches eliminate shared collision domains per port', 'Ethernet no longer exists', 'Routers replaced all cables', 'Wi-Fi is wired now'], answer: 0, explain: 'With dedicated send/receive lanes to a switch port, wired collisions don’t occur anymore.' },
+        { q: 'How many bits long is a MAC address, and what do the first 24 bits (OUI) identify?', options: ['32 bits; country', '48 bits; manufacturer (e.g., Intel, VMware)', '128 bits; website name', '16 bits; port number'], answer: 1, explain: 'MAC addresses are 48 bits (6 hex pairs); the first 24 bits identify the card maker (OUI).' },
+        { q: 'Where do you see virtualized Layer 2 switching running in software today?', options: ['Docker default bridge & Kubernetes CNI networks', 'Monitor cables', 'TV remotes', 'DNS MX records'], answer: 0, explain: 'Linux kernel virtual switches run the exact same learn/forward/flood logic for containers.' }
       ]
     },
     {
@@ -3235,7 +3282,20 @@ window.CN_VOLUMES.push({
         { q: 'Which routing protocol literally holds the global Internet together between ISPs and clouds?', options: ['RIP', 'OSPF', 'BGP', 'ARP'], answer: 2, explain: 'BGP (Border Gateway Protocol) exchanges routes between independent organizations (Autonomous Systems).' },
         { q: 'Which tool relies on TTL reaching 0 and triggering ICMP Time Exceeded replies?', options: ['ping', 'traceroute', 'DHCP', 'ARP'], answer: 1, explain: 'traceroute sends TTL=1, 2, 3... so every router along the path reveals itself.' },
         { q: 'What does D.O.R.A. stand for in DHCP?', options: ['Data, Order, Route, Address', 'Discover, Offer, Request, Acknowledge', 'Domain, Origin, Record, Auth', 'Detect, Open, Retry, Abort'], answer: 1, explain: 'Discover → Offer → Request → Acknowledge is the 4-step DHCP IP assignment flow.' },
-        { q: 'Which DNS record maps a domain name to an IPv6 address?', options: ['A', 'AAAA', 'CNAME', 'MX'], answer: 1, explain: 'A is for IPv4 (32-bit); AAAA is for IPv6 (128-bit = 4× longer!).' }
+        { q: 'Which DNS record maps a domain name to an IPv6 address?', options: ['A', 'AAAA', 'CNAME', 'MX'], answer: 1, explain: 'A is for IPv4 (32-bit); AAAA is for IPv6 (128-bit = 4× longer!).' },
+        { q: 'Which of these IPv4 addresses is a PRIVATE address (not routable on the public internet)?', options: ['8.8.8.8', '172.20.10.5', '203.0.113.9', '1.1.1.1'], answer: 1, explain: 'Class B private range is 172.16.0.0 – 172.31.255.255 (along with 10.x and 192.168.x).' },
+        { q: 'What does starting a local server on 0.0.0.0:8080 mean?', options: ['Only allow localhost', 'Listen on every network interface of this machine', 'Disable firewall', 'Use IPv6 only'], answer: 1, explain: '0.0.0.0 tells the server to accept traffic on all NICs, unlike 127.0.0.1 (local machine only).' },
+        { q: 'If you see a 169.254.x.x address on your laptop, what probably happened?', options: ['You got an IPv6 address', 'DHCP failed, so the OS self-assigned an APIPA link-local IP', 'Your DNS server crashed', 'You are on a /32'], answer: 1, explain: '169.254.0.0/16 (APIPA) is auto-assigned locally when no DHCP server answers.' },
+        { q: 'For 10.0.5.0/28, what is the block size and broadcast address?', options: ['Block 16; broadcast 10.0.5.15', 'Block 8; broadcast 10.0.5.7', 'Block 32; broadcast 10.0.5.31', 'Block 64; broadcast 10.0.5.63'], answer: 0, explain: '/28 mask is 255.255.255.240 → block size = 256 − 240 = 16 → range 10.0.5.0–10.0.5.15.' },
+        { q: 'How many usable IPs does a /26 subnet give in standard networking vs AWS VPC?', options: ['62 standard / 59 AWS', '64 standard / 62 AWS', '30 standard / 27 AWS', '126 standard / 123 AWS'], answer: 0, explain: 'Standard subtracts 2 (network + broadcast = 62); AWS reserves 5 IPs (64 − 5 = 59).' },
+        { q: 'When two routes match a destination IP (a /24 and a /32), which one does a router ALWAYS pick?', options: ['The /24', 'The /32 (Longest Prefix Match)', 'Whichever came first in alphabetical order', 'Drops both'], answer: 1, explain: 'Longest Prefix Match always chooses the most specific route.' },
+        { q: 'Why do we use VLSM (Variable Length Subnet Masking)?', options: ['To give every tiny team the exact same huge subnet', 'To right-size each subnet to its real host count without wasting IPs', 'To replace IPv6', 'To speed up cables'], answer: 1, explain: 'VLSM lets you assign a /25 to a big team and a /28 to a tiny team inside the same network.' },
+        { q: 'What problem does the IP header’s TTL (Time To Live) field solve?', options: ['Encrypting packets', 'Stopping packets from looping forever in routing loops', 'Checking DNS cache', 'Translating MACs'], answer: 1, explain: 'TTL drops by 1 at each router hop; at 0 the packet is discarded so loops can’t kill the network.' },
+        { q: 'What is the main job of ARP (Address Resolution Protocol)?', options: ['Find a website’s IP from its name', 'Find a local device’s MAC address from its known IP', 'Assign an IP at boot', 'Compress images'], answer: 1, explain: 'ARP broadcasts "Who has this IP?" on the local LAN to learn the matching MAC address.' },
+        { q: 'What allows 50 devices on your home Wi-Fi to share ONE public IP address at the same time?', options: ['PAT (Port Address Translation / NAT overload)', 'RARP', 'Infrared', 'Hamming Code'], answer: 0, explain: 'PAT tracks each device using a unique source port number — the same way AWS NAT Gateways work.' },
+        { q: 'Which DNS record acts as an alias (nickname) pointing one domain name to another domain name?', options: ['A', 'CNAME', 'MX', 'NS'], answer: 1, explain: 'CNAME aliases a hostname (like www.example.com) to another hostname (example.com).' },
+        { q: 'Why is the DHCP REQUEST message broadcast instead of sent only to one server?', options: ['So other DHCP servers that offered an IP know to release it back to the pool', 'Because UDP forbids unicast', 'To update Google DNS', 'To lower TTL'], answer: 0, explain: 'Broadcasting lets losing servers know which offer the client accepted.' },
+        { q: 'Which dynamic routing protocol picks paths based on hop count (max 15) and ignores link speed?', options: ['RIP', 'OSPF', 'BGP', 'ICMP'], answer: 0, explain: 'RIP counts hops only (max 15), unlike OSPF which measures real bandwidth cost.' }
       ]
     }
   ]
@@ -3352,7 +3412,17 @@ window.CN_VOLUMES.push({
         { q: 'Which error usually means a firewall or Security Group is silently dropping your packets?', options: ['Connection Refused', 'Connection Timeout', '404 Not Found', '200 OK'], answer: 1, explain: 'Timeout = no reply came back at all (often a firewall). Refused = server replied saying the port is closed.' },
         { q: 'How big is a UDP header compared to TCP’s minimum header?', options: ['20 bytes vs 8 bytes', '8 bytes vs 20 bytes', '16 bytes vs 64 bytes', 'Both are 12 bytes'], answer: 1, explain: 'UDP’s header is only 8 bytes, making it super lightweight compared to TCP’s 20+ bytes.' },
         { q: 'What is the difference between TCP Flow Control and Congestion Control?', options: ['Same thing', 'Flow protects the receiver; Congestion protects the network/routers', 'Flow is only for UDP', 'Congestion only runs on DNS'], answer: 1, explain: 'Flow control matches the receiver’s buffer; congestion control prevents overloading network links and routers.' },
-        { q: 'What triggers TCP Fast Retransmit?', options: ['1 FIN flag', '3 duplicate ACKs', 'Closing the browser', 'A DNS lookup'], answer: 1, explain: 'Receiving 3 duplicate ACKs tells TCP a segment was lost so it resends immediately without waiting for timeout.' }
+        { q: 'What triggers TCP Fast Retransmit?', options: ['1 FIN flag', '3 duplicate ACKs', 'Closing the browser', 'A DNS lookup'], answer: 1, explain: 'Receiving 3 duplicate ACKs tells TCP a segment was lost so it resends immediately without waiting for timeout.' },
+        { q: 'What three items combine to uniquely identify a Socket?', options: ['MAC + Cable + DNS', 'IP address + Port + Protocol', 'Username + Password + URL', 'TTL + MTU + Flag'], answer: 1, explain: 'A socket endpoint is defined by IP + Port + Protocol (TCP or UDP).' },
+        { q: 'What is the valid port number range (16-bit number)?', options: ['0 – 1023', '0 – 65535', '1 – 255', '1000 – 9999'], answer: 1, explain: 'Because ports are 16 bits (2¹⁶ values), they range from 0 to 65535.' },
+        { q: 'Which port range is called "Well-Known Ports" (like 80, 443, 22, 53)?', options: ['0 – 1023', '1024 – 49151', '49152 – 65535', '50000 – 65535'], answer: 0, explain: 'Ports 0–1023 are reserved for core system/standard protocols like HTTP, HTTPS, SSH, and DNS.' },
+        { q: 'What is the exact packet order of the TCP 3-Way Handshake?', options: ['ACK → FIN → SYN', 'SYN → SYN-ACK → ACK', 'HELLO → OK → GO', 'FIN → ACK → FIN'], answer: 1, explain: 'Client sends SYN, server replies SYN-ACK, client confirms ACK — synchronizing both sides.' },
+        { q: 'Why does closing a TCP connection take a 4-Way Handshake instead of 2 steps?', options: ['TCP is full-duplex, so each direction closes independently', 'To encrypt the goodbye message', 'Because UDP requires 4 steps', 'To ask DNS first'], answer: 0, explain: 'One side may still have data left to send after the other finishes, so each sends its own FIN and gets an ACK.' },
+        { q: 'What production bug happens when too many closed sockets sit in TIME_WAIT on a busy load balancer?', options: ['Ephemeral port exhaustion ("cannot assign requested address")', 'Hard drive turns off', 'CSS stops loading', 'MAC address disappears'], answer: 0, explain: 'Under extreme connection churn, TIME_WAIT sockets can temporarily use up all outgoing ports.' },
+        { q: 'What is a SYN flood attack?', options: ['Sending huge PNG files', 'Spamming fake SYN requests without completing the handshake to fill server memory', 'Cutting the fiber cable', 'Changing a DNS TXT record'], answer: 1, explain: 'SYN cookies protect servers from half-open connection exhaustion caused by SYN floods.' },
+        { q: 'Which TCP timer probes a receiver that advertised a zero window (full buffer) to prevent deadlock?', options: ['Keepalive Timer', 'Persist Timer', 'TIME_WAIT Timer', 'TTL Timer'], answer: 1, explain: 'The Persist Timer checks periodically to see if buffer space freed up again.' },
+        { q: 'Why did HTTP/3 move to QUIC on top of UDP?', options: ['To remove encryption', 'To avoid TCP’s head-of-line blocking where one lost packet stalls all streams', 'Because TCP cannot send text', 'To shrink IP addresses'], answer: 1, explain: 'QUIC rebuilds reliability per stream on UDP so packet loss on one stream doesn’t block unrelated ones.' },
+        { q: 'Which real-world workload fits UDP better than TCP?', options: ['Bank transfer database', 'Downloading a ZIP file', 'Live video call (WebRTC) where a late frame is worse than a skipped one', 'Sending an email'], answer: 2, explain: 'Real-time voice/video and gaming prefer low latency over freezing to retransmit an old lost frame.' }
       ]
     },
     {
@@ -3461,7 +3531,17 @@ window.CN_VOLUMES.push({
         { q: 'You ARE logged in, but you don’t have admin permission to delete a file. Which status code fits?', options: ['401 Unauthorized', '403 Forbidden', '404 Not Found', '504 Gateway Timeout'], answer: 1, explain: '401 means not authenticated; 403 means authenticated but lacking permission.' },
         { q: 'Which email protocol keeps messages synced across your phone and laptop?', options: ['SMTP', 'POP3', 'IMAP', 'SNMP'], answer: 2, explain: 'IMAP keeps emails and read/unread status on the server so all devices stay in sync.' },
         { q: 'Which port does SFTP run on?', options: ['21', '22', '23', '69'], answer: 1, explain: 'SFTP runs inside an encrypted SSH tunnel, so it uses port 22 (not FTP’s 21!).' },
-        { q: 'Why do microservices often use gRPC internally instead of REST/JSON?', options: ['Easier for humans to type', 'Binary Protobuf + HTTP/2 make it smaller, faster & stream-ready', 'Works without IP addresses', 'Replaces DNS'], answer: 1, explain: 'Compact binary payloads and HTTP/2 multiplexing make gRPC great for low-latency internal traffic.' }
+        { q: 'Why do microservices often use gRPC internally instead of REST/JSON?', options: ['Easier for humans to type', 'Binary Protobuf + HTTP/2 make it smaller, faster & stream-ready', 'Works without IP addresses', 'Replaces DNS'], answer: 1, explain: 'Compact binary payloads and HTTP/2 multiplexing make gRPC great for low-latency internal traffic.' },
+        { q: 'Which HTTP method is normally NOT safe to blindly retry (not idempotent) because it can create duplicates?', options: ['GET', 'PUT', 'POST', 'DELETE'], answer: 2, explain: 'Retrying POST blindly can double-create orders/payments — that’s why payment APIs use idempotency keys.' },
+        { q: 'What is the difference between HTTP 502 Bad Gateway and 504 Gateway Timeout?', options: ['Same error', '502 = invalid/refused backend reply; 504 = backend took too long and timed out', '502 is client side; 504 is browser cache', '504 means success'], answer: 1, explain: '502 points to a crashing/garbled upstream app; 504 points to a slow or hung app.' },
+        { q: 'Which HTTP status code group means "too many requests / client error" (like 404 or 429)?', options: ['2xx', '3xx', '4xx', '5xx'], answer: 2, explain: '4xx codes signal client-side issues (400, 401, 403, 404, 429 Too Many Requests).' },
+        { q: 'Why does TLS use hybrid encryption (asymmetric first, then symmetric)?', options: ['Asymmetric safely exchanges a shared secret; symmetric is much faster for real data', 'Symmetric is illegal on browsers', 'Asymmetric only works on port 80', 'To avoid DNS lookups'], answer: 0, explain: 'Public-key math is slow, so TLS uses it briefly to agree on a fast symmetric session key.' },
+        { q: 'Why should you NEVER use Telnet (port 23) on production servers?', options: ['It sends passwords and everything in plaintext (unencrypted)', 'It only works in India', 'It is too fast', 'It requires HTTPS'], answer: 0, explain: 'Anyone sniffing the network can read Telnet logins! Always use encrypted SSH (port 22).' },
+        { q: 'Which protocol sends outgoing email (never used to read your inbox)?', options: ['IMAP', 'POP3', 'SMTP', 'TFTP'], answer: 2, explain: 'SMTP (ports 25/587) pushes outgoing email between clients and mail servers.' },
+        { q: 'What quietly breaks if server clocks drift far apart because NTP stops working?', options: ['TLS certificate checks, distributed DBs, and log ordering', 'Monitor brightness', 'Cable length', 'MAC address OUI'], answer: 0, explain: 'NTP syncs clocks across servers; TLS validity, Kerberos, and microservice logs all rely on accurate time.' },
+        { q: 'Which protocol gives a true persistent, two-way live connection (great for chat & token-by-token AI streaming)?', options: ['WebSocket', 'TFTP', 'POP3', 'SNMP'], answer: 0, explain: 'After an HTTP upgrade handshake, WebSocket lets both browser and server push messages anytime.' },
+        { q: 'Which REST URL follows best practice (resource-based nouns)?', options: ['/getOrder?id=123', '/deleteOrderNow/123', '/orders/123 with HTTP GET/DELETE', '/doAction?order=123'], answer: 2, explain: 'REST URLs name resources (nouns like /orders/123), and HTTP verbs express the action.' },
+        { q: 'Which protocol is used for Windows graphical remote desktop on port 3389?', options: ['SSH', 'RDP', 'FTP', 'NTP'], answer: 1, explain: 'RDP (Remote Desktop Protocol, port 3389) provides encrypted graphical desktop access.' }
       ]
     }
   ]
@@ -3570,7 +3650,16 @@ window.CN_VOLUMES.push({
       quiz: [
         { q: 'Which device works at Layer 2 and forwards frames ONLY to the destination’s port?', options: ['Hub', 'Switch', 'Router', 'Repeater'], answer: 1, explain: 'Switches learn MAC addresses per port and deliver frames directly instead of flooding everyone.' },
         { q: 'Which device protects backend servers and hides their real IPs from internet users?', options: ['Forward Proxy', 'Reverse Proxy', 'Hub', 'Modem'], answer: 1, explain: 'A reverse proxy sits in front of servers; a forward proxy sits in front of clients.' },
-        { q: 'Why might a company pick an IDS instead of an IPS?', options: ['IDS is a cable', 'To avoid false positives automatically blocking real customers', 'IPS cannot send alerts', 'IDS works without a network'], answer: 1, explain: 'IDS alerts humans to review first, avoiding accidental outages from false-alarm blocks.' }
+        { q: 'Why might a company pick an IDS instead of an IPS?', options: ['IDS is a cable', 'To avoid false positives automatically blocking real customers', 'IPS cannot send alerts', 'IDS works without a network'], answer: 1, explain: 'IDS alerts humans to review first, avoiding accidental outages from false-alarm blocks.' },
+        { q: 'Which Layer 1 device blindly copies incoming signals out to every single other port?', options: ['Hub', 'Switch', 'Router', 'Firewall'], answer: 0, explain: 'A hub has no intelligence at all — it repeats raw signals everywhere, wasting bandwidth.' },
+        { q: 'Which device boosts a weak, fading electrical or radio signal so it can travel farther?', options: ['Repeater', 'Gateway', 'Load Balancer', 'Proxy'], answer: 0, explain: 'A repeater amplifies/regenerates weakening signals at Layer 1.' },
+        { q: 'Which device translates between two networks that use different rules or formats?', options: ['Gateway', 'Hub', 'Repeater', 'Access Point'], answer: 0, explain: 'A true gateway acts like a border translator converting formats/protocols, not just forwarding.' },
+        { q: 'What is the difference between a Layer 4 Load Balancer and a Layer 7 Load Balancer?', options: ['L4 uses IP/port; L7 reads actual HTTP content like URL paths', 'L7 only works offline', 'L4 encrypts passwords only', 'No difference'], answer: 0, explain: 'L4 (e.g., AWS NLB) is fast and blind to content; L7 (e.g., AWS ALB) routes smartly by URL/headers.' },
+        { q: 'In the smoke-detector analogy, what is an IPS (Intrusion Prevention System)?', options: ['A smoke detector with NO sprinkler', 'A smoke detector wired to an automatic sprinkler (detects AND blocks)', 'A router cable', 'A Wi-Fi antenna'], answer: 1, explain: 'IDS only sounds the alarm; IPS detects danger AND immediately drops malicious traffic.' },
+        { q: 'What three devices are typically combined inside a single home "Wi-Fi router" box?', options: ['Hub + Repeater + Bridge', 'Modem + Router + Access Point', 'Firewall + DNS + Database', 'Switch + CDN + Server'], answer: 1, explain: 'Your home box converts the ISP line (Modem), connects networks (Router), and broadcasts Wi-Fi (AP).' },
+        { q: 'What makes a "Stateful" firewall smarter than a basic packet-filtering firewall?', options: ['It remembers active connections so legitimate reply traffic is auto-allowed', 'It replaces fiber cables', 'It assigns DHCP leases', 'It only checks MAC addresses'], answer: 0, explain: 'Stateful firewalls track ongoing sessions rather than checking every packet in isolation.' },
+        { q: 'Which type of proxy sits in front of company employees to filter or hide their outbound web requests?', options: ['Reverse Proxy', 'Forward Proxy', 'Repeater', 'Modem'], answer: 1, explain: 'Forward proxies represent clients; destination websites only see the proxy’s IP.' },
+        { q: 'A Load Balancer is technically a specialized type of which device?', options: ['Hub', 'Reverse Proxy', 'Modem', 'Repeater'], answer: 1, explain: 'A load balancer sits in front of backend servers just like a reverse proxy, distributing requests across them.' }
       ]
     },
     {
@@ -3659,7 +3748,16 @@ window.CN_VOLUMES.push({
         { q: 'What actually makes a subnet a "Public Subnet" in AWS/Cloud?', options: ['A secret password', 'Its Route Table sends 0.0.0.0/0 to an Internet Gateway (IGW)', 'Giving it a /24 mask', 'Attaching an Elastic IP to the VPC'], answer: 1, explain: 'Public vs private is decided solely by whether the subnet’s route table points default traffic (0.0.0.0/0) to the IGW.' },
         { q: 'Which firewall is STATEFUL and only uses "Allow" rules?', options: ['NACL', 'Security Group', 'NAT Gateway', 'CDN'], answer: 1, explain: 'Security Groups remember allowed inbound connections so replies automatically flow back out!' },
         { q: 'How should a private database download software updates WITHOUT letting internet hackers reach it?', options: ['Put it in a public subnet', 'Use a NAT Gateway', 'Delete its Security Group', 'Use Telnet'], answer: 1, explain: 'A NAT Gateway gives outbound-only internet access while blocking unsolicited inbound connections.' },
-        { q: 'You need to link 25 VPCs together cleanly without messy full-mesh wiring. What should you use?', options: ['Hub', 'Transit Gateway', 'Repeater', 'Elastic IP'], answer: 1, explain: 'A Transit Gateway acts as a central hub (star layout), replacing unmanageable full-mesh VPC peering.' }
+        { q: 'You need to link 25 VPCs together cleanly without messy full-mesh wiring. What should you use?', options: ['Hub', 'Transit Gateway', 'Repeater', 'Elastic IP'], answer: 1, explain: 'A Transit Gateway acts as a central hub (star layout), replacing unmanageable full-mesh VPC peering.' },
+        { q: 'Which cloud firewall attaches to an entire SUBNET and is STATELESS (needs both inbound and outbound rules)?', options: ['Security Group', 'NACL (Network ACL)', 'Elastic IP', 'Internet Gateway'], answer: 1, explain: 'NACLs guard whole subnets, support Allow + Deny rules in numbered order, and are stateless.' },
+        { q: 'What does 0.0.0.0/0 mean inside a cloud Route Table?', options: ['Stay inside the VPC only', 'The default route ("any IP address not matched by something more specific")', 'Block everything', 'Use IPv6'], answer: 1, explain: '0.0.0.0/0 catches all remaining traffic (like internet-bound packets).' },
+        { q: 'What happens if your VPC has NO Internet Gateway (IGW) attached?', options: ['Nothing inside can send to or receive from the public internet', 'Databases become public', 'Security Groups turn off', 'DNS stops working locally'], answer: 0, explain: 'Without an IGW ("front door"), the VPC is completely cut off from the public internet.' },
+        { q: 'Why do engineers reserve an Elastic IP instead of relying on a regular auto-assigned public IP?', options: ['It stays the same even if you stop and restart the server', 'It speeds up fiber cables', 'It replaces subnets', 'It hides VPCs'], answer: 0, explain: 'Auto-assigned public IPs can change like hotel room numbers; Elastic IPs stay permanently yours.' },
+        { q: 'How are a Region and an Availability Zone (AZ) related?', options: ['An AZ contains many Regions', 'A Region is a city/area made of multiple separate, independently powered AZs', 'They mean the exact same thing', 'Regions are only for Wi-Fi'], answer: 1, explain: 'Spreading resources across multiple AZs inside a Region prevents one building outage from killing your app.' },
+        { q: 'How is AWS Direct Connect / Azure ExpressRoute different from a VPN?', options: ['Direct Connect uses a dedicated private physical link bypassing the public internet', 'VPN is a physical cable under your house', 'Direct Connect only works over Wi-Fi', 'No difference'], answer: 0, explain: 'VPN encrypts over the public internet; Direct Connect lays a private road directly to the cloud.' },
+        { q: 'What is the main job of a CDN (like AWS CloudFront)?', options: ['Cache copies of content physically close to users worldwide to cut latency', 'Store secret database passwords', 'Replace TCP handshakes', 'Assign subnet masks'], answer: 0, explain: 'CDNs act like local mini-warehouses so repeat requests finish fast without hitting your origin server.' },
+        { q: 'In a well-designed web app architecture, where should your database live?', options: ['Inside a public subnet with no firewall', 'Inside a private subnet reachable only from the app server’s Security Group', 'On a CDN edge server', 'Behind a Hub'], answer: 1, explain: 'Keeping databases hidden in private subnets blocks direct internet attacks completely.' },
+        { q: 'You only need to connect 2 VPCs privately (yours and a partner’s). Which simple option fits best?', options: ['VPC Peering', 'Transit Gateway for 100 VPCs', 'Modem', 'Telnet'], answer: 0, explain: 'For just a few VPCs, direct VPC Peering is simple and low-overhead.' }
       ]
     }
   ]
@@ -4312,6 +4410,38 @@ window.CN_VOLUMES.push({
   }
 
   // ==================== QUIZ VIEW ====================
+  function shuffleList(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function prepareQuizQuestion(q) {
+    const pairs = q.options.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+    const mixed = shuffleList(pairs);
+    return {
+      ...q,
+      options: mixed.map((p) => p.text),
+      answer: mixed.findIndex((p) => p.isCorrect)
+    };
+  }
+
+  function buildFullQuestionPool() {
+    const pool = [];
+    VOLUMES.forEach((v) => v.chapters.forEach((c) => c.quiz.forEach((q) => pool.push({ ...q, tag: `Ch ${c.number}` }))));
+    return pool;
+  }
+
+  function startMixedQuiz(id, title, limit) {
+    const pool = shuffleList(buildFullQuestionPool());
+    const questions = (limit ? pool.slice(0, limit) : pool).map(prepareQuizQuestion);
+    quizSession = { id, title, questions, idx: 0, score: 0, answered: false, missed: [], isMixed: true };
+    renderQuizQuestion();
+  }
+
   function renderQuizHome() {
     currentView = 'quiz';
     currentSectionId = null;
@@ -4325,13 +4455,23 @@ window.CN_VOLUMES.push({
     updateBottomNav('quiz');
     el.scrollProgressBar.style.width = '0%';
 
+    const totalQ = buildFullQuestionPool().length;
+
     el.mainContent.innerHTML = `
       <h1 class="lesson-title" style="margin-bottom:6px;">Test Your Knowledge</h1>
-      <p class="lesson-tldr" style="margin-bottom:18px;">Short, bite-sized quizzes with plain-English explanations — ideal for college breaks!</p>
+      <p class="lesson-tldr" style="margin-bottom:18px;">Practice with <strong>${totalQ} questions</strong> in simple English — with instant explanations and missed-question review!</p>
       <div class="quiz-picker">
-        <button class="quiz-vol-btn" id="quizAllBtn" style="--card-color:#38bdf8">
-          <div><strong>⚡ Mixed Revision Quiz (10 Questions)</strong><span>Random questions across all 10 chapters</span></div>
+        <button class="quiz-vol-btn" id="quizQuickBtn" style="--card-color:#38bdf8">
+          <div><strong>⚡ Quick Mixed Quiz (10 Questions)</strong><span>Fast revision across all 10 chapters</span></div>
           <span class="chip-btn">Start</span>
+        </button>
+        <button class="quiz-vol-btn" id="quizDeepBtn" style="--card-color:#a78bfa">
+          <div><strong>🔥 Deep Practice Mode (25 Questions)</strong><span>Stronger college-break practice session</span></div>
+          <span class="chip-btn">Start</span>
+        </button>
+        <button class="quiz-vol-btn" id="quizMegaBtn" style="--card-color:#fbbf24">
+          <div><strong>🏆 Mega Exam Challenge (${totalQ} Questions)</strong><span>Every question from all 4 volumes${state.quizBest.mega !== undefined ? ` · Best: ${state.quizBest.mega}/${totalQ}` : ''}</span></div>
+          <span class="chip-btn">Go</span>
         </button>
         ${VOLUMES.map((vol) => vol.chapters.map((ch) => {
           const best = state.quizBest[ch.id];
@@ -4348,16 +4488,9 @@ window.CN_VOLUMES.push({
       </div>
     `;
 
-    $('quizAllBtn').addEventListener('click', () => {
-      const pool = [];
-      VOLUMES.forEach((v) => v.chapters.forEach((c) => c.quiz.forEach((q) => pool.push({ ...q, tag: `Ch ${c.number}` }))));
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
-      }
-      quizSession = { id: 'mixed', title: 'Mixed Revision Quiz', questions: pool.slice(0, 10), idx: 0, score: 0, answered: false };
-      renderQuizQuestion();
-    });
+    $('quizQuickBtn').addEventListener('click', () => startMixedQuiz('mixed10', 'Quick Mixed Quiz (10)', 10));
+    $('quizDeepBtn').addEventListener('click', () => startMixedQuiz('mixed25', 'Deep Practice (25)', 25));
+    $('quizMegaBtn').addEventListener('click', () => startMixedQuiz('mega', `Mega Exam (${totalQ})`, null));
 
     el.mainContent.querySelectorAll('[data-qch]').forEach((btn) => {
       btn.addEventListener('click', () => startQuizForChapter(btn.dataset.qch));
@@ -4376,10 +4509,12 @@ window.CN_VOLUMES.push({
     quizSession = {
       id: chId,
       title: `Ch ${info.ch.number}: ${info.ch.title}`,
-      questions: info.ch.quiz.map((q) => ({ ...q, tag: `Ch ${info.ch.number}` })),
+      questions: shuffleList(info.ch.quiz.map((q) => ({ ...q, tag: `Ch ${info.ch.number}` }))).map(prepareQuizQuestion),
       idx: 0,
       score: 0,
-      answered: false
+      answered: false,
+      missed: [],
+      isMixed: false
     };
     renderQuizQuestion();
   }
@@ -4392,28 +4527,46 @@ window.CN_VOLUMES.push({
     if (quizSession.idx >= quizSession.questions.length) {
       const total = quizSession.questions.length;
       const pct = Math.round((quizSession.score / total) * 100);
-      if (quizSession.id !== 'mixed') {
+      if (quizSession.id === 'mega' || !quizSession.isMixed) {
         const prev = state.quizBest[quizSession.id] || 0;
         if (quizSession.score > prev) {
           state.quizBest[quizSession.id] = quizSession.score;
           saveState();
         }
       }
+      const missedCount = quizSession.missed.length;
       el.mainContent.innerHTML = `
         <div class="quiz-card" style="text-align:center;padding:32px 20px;">
           <div style="font-size:2.4rem;margin-bottom:8px;">${pct >= 80 ? '🎉' : pct >= 50 ? '👍' : '💪'}</div>
           <h2 style="margin:0 0 6px;color:var(--text);">You scored ${quizSession.score} / ${total} (${pct}%)</h2>
           <p style="margin:0 0 22px;color:var(--text-muted);font-size:0.9rem;">
-            ${pct >= 80 ? 'Awesome mastery! You really know this chapter.' : pct >= 50 ? 'Nice progress — review the missed concepts once more!' : 'No stress! Re-read the chapter summary and try again.'}
+            ${pct >= 80 ? 'Awesome mastery! You really know this material.' : pct >= 50 ? 'Nice progress — practice the missed questions to lock it in!' : 'No stress! Re-read the missed explanations and try again.'}
           </p>
           <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
-            <button class="btn btn-primary" id="retryQuizBtn">Try Again</button>
+            ${missedCount > 0 ? `<button class="btn btn-primary" id="retryMissedBtn">Review Missed (${missedCount})</button>` : ''}
+            <button class="btn ${missedCount > 0 ? '' : 'btn-primary'}" id="retryQuizBtn">Shuffle &amp; Retry</button>
             <button class="btn" id="backQuizzesBtn">All Quizzes</button>
           </div>
         </div>
       `;
+      if (missedCount > 0) {
+        $('retryMissedBtn').addEventListener('click', () => {
+          quizSession = {
+            id: 'missed',
+            title: `Missed Review (${missedCount})`,
+            questions: shuffleList(quizSession.missed).map(prepareQuizQuestion),
+            idx: 0,
+            score: 0,
+            answered: false,
+            missed: [],
+            isMixed: true
+          };
+          renderQuizQuestion();
+        });
+      }
       $('retryQuizBtn').addEventListener('click', () => {
-        quizSession.idx = 0; quizSession.score = 0; quizSession.answered = false;
+        quizSession.questions = shuffleList(quizSession.questions).map(prepareQuizQuestion);
+        quizSession.idx = 0; quizSession.score = 0; quizSession.answered = false; quizSession.missed = [];
         renderQuizQuestion();
       });
       $('backQuizzesBtn').addEventListener('click', renderQuizHome);
@@ -4448,6 +4601,7 @@ window.CN_VOLUMES.push({
         const pick = Number(btn.dataset.opt);
         const correct = pick === q.answer;
         if (correct) quizSession.score++;
+        else quizSession.missed.push(q);
         el.mainContent.querySelectorAll('[data-opt]').forEach((b, i) => {
           b.disabled = true;
           if (i === q.answer) b.classList.add('correct');
